@@ -948,6 +948,19 @@ strong {
   margin-bottom: 0.25rem;
 }
 
+.trustbar__stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 32px;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
 .trustbar__title {
   grid-column: 2;
   font-family: var(--font-sans);
