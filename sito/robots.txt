@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gentletest/grazie/
+Disallow: /gentletest/grazie
+
+Sitemap: https://gentlebeam.it/sitemap.xml

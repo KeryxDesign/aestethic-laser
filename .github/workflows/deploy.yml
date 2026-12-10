@@ -72,5 +72,7 @@ jobs:
           set net:reconnect-interval-base 10;
           set net:connection-limit 1;
           put root_index.html -o index.html;
+          put sito/robots.txt -o robots.txt;
+          put sito/sitemap.xml -o sitemap.xml;
           quit
         "
