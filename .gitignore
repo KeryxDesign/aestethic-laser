@@ -1,5 +1,7 @@
 # archivio Astro ritirato il 2026-09-20 (src, dist, node_modules, config)
 _astro-ritirato/
+_da_claude_design/
+astro/.astro/
 
 # chiave Kit iniettata dal deploy, mai nel repo
 sito/kit_key.php

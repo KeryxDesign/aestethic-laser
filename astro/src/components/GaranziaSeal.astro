@@ -1,0 +1,70 @@
+---
+interface Props {
+  uid?: string;
+}
+
+const { uid = 'gb-seal' } = Astro.props;
+---
+
+<div class="garanzia-seal-wrap" role="img" aria-label="Sigillo Gentle Beam Palermo Garanzia 100% Soddisfatta o Rimborsata">
+  <svg
+    class="garanzia-seal-svg"
+    viewBox="0 0 156 156"
+    width="156"
+    height="156"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id={`${uid}-bg`} x1="14%" y1="8%" x2="86%" y2="92%">
+        <stop offset="0%" stop-color="#246a51" />
+        <stop offset="100%" stop-color="#164434" />
+      </linearGradient>
+      <path
+        id={`${uid}-ring`}
+        d="M 78,78 m -59,0 a 59,59 0 1,1 118,0 a 59,59 0 1,1 -118,0"
+      />
+    </defs>
+
+    <circle cx="78" cy="78" r="76" fill={`url(#${uid}-bg)`} />
+    <circle cx="78" cy="78" r="72" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+    <circle cx="78" cy="78" r="46" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+
+    <text
+      fill="#ffffff"
+      font-family="Josefin Sans, sans-serif"
+      font-size="9.2"
+      font-weight="700"
+      letter-spacing="2.2"
+    >
+      <textPath href={`#${uid}-ring`} startOffset="0%" textLength="362">
+        GENTLE BEAM · PALERMO · GARANZIA 100% ·&#160;
+      </textPath>
+    </text>
+
+    <g
+      transform="translate(65 44)"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M13 2 5 5.5v6.5c0 5.4 3.4 9.7 8 11.5 4.6-1.8 8-6.1 8-11.5V5.5L13 2Z" />
+      <path d="m9.7 12.6 2.2 2.2 4.6-4.6" />
+    </g>
+
+    <text
+      x="78"
+      y="102"
+      text-anchor="middle"
+      fill="#ffffff"
+      font-family="Josefin Sans, sans-serif"
+      font-size="30"
+      font-weight="700"
+      style="font-variant-numeric: tabular-nums;"
+    >
+      100%
+    </text>
+  </svg>
+</div>

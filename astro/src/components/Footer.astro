@@ -1,0 +1,70 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const WA_URL = "https://wa.me/393923038077?text=Ciao%2C%20vorrei%20informazioni%20sul%20GentleTest";
+---
+
+<footer class="footer">
+  <div class="wrap">
+    {!compact && (
+      <div class="footer__grid">
+        <div>
+          <img
+            src="/gentletest/images/logo-trimmed.webp"
+            alt="Gentle Beam"
+            width="480"
+            height="151"
+            class="footer__logo"
+            loading="lazy"
+          />
+          <p><strong>Gentle Beam</strong></p>
+          <p>Centro di epilazione laser su misura ed estetica a Palermo.</p>
+          <p>Via Giuseppe Sciuti 109, 90144 Palermo</p>
+          <p>Orari: Mar-Sab 10:00-19:00</p>
+        </div>
+
+        <div>
+          <p class="footer__title">Navigazione</p>
+          <ul class="footer__list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/gentletest/">GentleTest gratuito</a></li>
+            <li><a href="/gentletest/epilazione-laser-palermo">Epilazione laser e Listino</a></li>
+            <li><a href="/gentletest/cos-e-gentlebeam">Cos'è Gentle Beam</a></li>
+            <li><a href="/gentletest/regolamento-garanzia">Regolamento Garanzia</a></li>
+            <li><a href="/gentletest/contatti">Contatti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer__title">Contatti rapidi</p>
+          <ul class="footer__list">
+            <li>Telefono: <a href="tel:+393923038077" class="num">+39 392 303 8077</a></li>
+            <li>WhatsApp: <a href={WA_URL} target="_blank" rel="noopener">Scrivici su WhatsApp</a></li>
+            <li>Email: <a href="mailto:info@gentlebeam.it">info@gentlebeam.it</a></li>
+            <li>
+              Social:
+              <a href="https://www.instagram.com/gentlebeamitalia" target="_blank" rel="noopener">Instagram</a>
+              ·
+              <a href="https://www.facebook.com/profile.php?id=100089144112601" target="_blank" rel="noopener">Facebook</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    )}
+
+    <div class="footer__legal">
+      <p>
+        Pillitteri Gregorio · P.IVA 06562460821 · REA PA-457433 · Via Giuseppe Sciuti 109, 90144 Palermo · Mar-Sab 10:00-19:00
+      </p>
+      <div class="footer__legal-links">
+        <a href="/gentletest/privacy">Privacy Policy</a>
+        <a href="/gentletest/privacy#cookie">Cookie Policy</a>
+        <a href="#" data-cc-reset>Modifica le preferenze cookie</a>
+        <a href="/gentletest/regolamento-garanzia">Regolamento Garanzia</a>
+      </div>
+    </div>
+  </div>
+</footer>

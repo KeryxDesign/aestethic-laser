@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import JouleGraphic from '../components/JouleGraphic.astro';
+import PriceTables from '../components/PriceTables.astro';
+import Icon from '../components/Icon.astro';
+import GaranziaSeal from '../components/GaranziaSeal.astro';
+
+const GOOGLE_URL = "https://share.google/Pz4uVPTGSULT6Tm09";
+---
+
+<BaseLayout
+  title="Epilazione laser a Palermo: prezzi da 20 a 80 €, Garanzia 100% | Gentle Beam"
+  description="Epilazione laser a Palermo: sedute singole da 20 a 80 €, Protocollo 2 Joule, Garanzia 100% Soddisfatta o Rimborsata e GentleTest gratuito di un'ora."
+  canonical="https://gentlebeam.it/gentletest/epilazione-laser-palermo"
+  robots="noindex, nofollow"
+  bodyClass="page-search"
+  headerMode="minimal"
+  current="listino"
+>
+  <!-- Hero + Form sopra la piega -->
+  <section class="sec sec--plum hero hero--overlay" id="prenota" style="--hero-img: url('/gentletest/images/centro-cabina-laser.webp'); --hero-pos: center 45%;">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="kicker">EPILAZIONE LASER PALERMO · VIA GIUSEPPE SCIUTI 109</span>
+        <h1>Epilazione laser a Palermo per pelli sensibili: <em class="ed-italic">sedute da 20 a 80 €, Garanzia 100%</em> e prova gratuita.</h1>
+        <p class="subhead">
+          Pensato anche per chi altrove ha sofferto o non ha visto risultati: listino chiaro qui sotto, <strong>Protocollo 2 Joule</strong> e <strong>GentleTest gratuito</strong> di circa un'ora (45-60 minuti in base alle zone). Nessun obbligo di pacchetto, nessuna vendita al telefono.
+        </p>
+        <ul class="icon-list">
+          <li>
+            <Icon name="euro" size={18} />
+            <span><strong>Sedute singole 20-80 €</strong> (uomo 20-90 €), listino chiaro qui sotto.</span>
+          </li>
+          <li>
+            <Icon name="clock" size={18} />
+            <span><strong>Circa 1 ora di GentleTest gratuito</strong> in cabina (45-60 min in base alle zone).</span>
+          </li>
+          <li>
+            <Icon name="shield" size={18} />
+            <span><strong>Garanzia 100%</strong> soddisfatta o rimborsata sui pacchetti.</span>
+          </li>
+        </ul>
+        <div class="cta-row">
+          <a class="text-link" href="#listino">Vai subito al listino prezzi</a>
+        </div>
+      </div>
+
+      <LeadForm
+        idPrefix="search-hero"
+        location="hero"
+        title="Richiedi il GentleTest gratuito"
+        subtitle="Lascia i tuoi dati: una persona del team di Via Sciuti ti contatterà entro 24 ore lavorative sul canale scelto (chiamata o WhatsApp) solo per fissare giorno e ora."
+        submitLabel="Richiedi il GentleTest gratuito"
+      />
+    </div>
+  </section>
+
+  <!-- Barra sintesi immediata -->
+  <section class="trustbar" aria-label="Sintesi offerta Gentle Beam">
+    <div class="wrap">
+      <ul class="trustbar__grid">
+        <li class="trustbar__item">
+          <Icon name="euro" size={22} class="trustbar__ico" />
+          <span class="trustbar__title">Sedute singole donna 20-80 €</span>
+          <span class="trustbar__desc">Uomo 20-90 €, listino in chiaro</span>
+        </li>
+        <li class="trustbar__item">
+          <Icon name="sliders" size={22} class="trustbar__ico" />
+          <span class="trustbar__title">Protocollo 2 Joule</span>
+          <span class="trustbar__desc">Zero fretta, zero potenze standard</span>
+        </li>
+        <li class="trustbar__item">
+          <Icon name="shield" size={22} class="trustbar__ico" />
+          <span class="trustbar__title">Garanzia 100%</span>
+          <span class="trustbar__desc">Soddisfatta o rimborsata sui pacchetti</span>
+        </li>
+        <li class="trustbar__item">
+          <span class="trustbar__stars" aria-label="5 stelle su 5">★★★★★</span>
+          <span class="trustbar__title">5,0 su 41 recensioni</span>
+          <span class="trustbar__desc">Su Google a Palermo</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Listino prezzi in tendine -->
+  <section class="sec sec--paper" id="listino">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Listino trasparente <em class="ed-italic">Gentle Beam (Palermo).</em></h2>
+        <p>
+          Scegli liberamente tra sedute singole, pacchetti zona o percorsi Full Body. Sui pacchetti è attivo il <strong>pagamento rateizzabile con InPrime Pay</strong>.
+        </p>
+      </div>
+
+      <PriceTables accordion={true} />
+    </div>
+  </section>
+
+  <!-- Protocollo 2 Joule compatto + Cabina reale -->
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Protocollo 2 Joule: <em class="ed-italic">perché non usiamo potenze standard.</em></h2>
+          <p>
+            In molti centri impostano un valore fisso per fare in fretta: risultato, o ti bruci o il pelo resta lì. Noi partiamo da un'energia prudente e saliamo di <strong>2 Joule alla volta</strong> ascoltando le tue sensazioni zona per zona. Troviamo il punto esatto tra comfort reale ed efficacia sul follicolo, e lo provi prima gratis durante l'ora di GentleTest.
+          </p>
+        </div>
+
+        <figure class="media-fig media-fig--4x3">
+          <img
+            src="/gentletest/images/centro-cabina-laser.webp"
+            alt="Cabina laser principale di Gentle Beam con lettino e macchinario a diodo"
+            width="1200"
+            height="900"
+            loading="lazy"
+          />
+          <figcaption>La cabina laser principale di Gentle Beam in Via Sciuti 109: macchinario a diodo e taratura zona per zona.</figcaption>
+        </figure>
+      </div>
+
+      <JouleGraphic compact={true} />
+    </div>
+  </section>
+
+  <!-- Garanzia 100% Soddisfatta o Rimborsata -->
+  <section class="sec sec--bordeaux">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Sui pacchetti hai la <em class="ed-italic">Garanzia 100%</em> con foto prima e dopo.</h2>
+      </div>
+
+      <div class="garanzia-box">
+        <GaranziaSeal uid="seal-search" />
+        <div>
+          <h3>Garanzia 100% Soddisfatta o Rimborsata</h3>
+          <p>
+            Documentiamo la zona all'inizio e alla fine del percorso. Se la riduzione dei peli non ti soddisfa, scegli tra <strong>rimborso completo</strong> o <strong>sedute aggiuntive gratuite</strong>.
+          </p>
+          <p>
+            <a href="/gentletest/regolamento-garanzia" style="color: var(--plum); font-weight: 700;">Leggi il Regolamento Garanzia</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modulo prenotazione -->
+  <section class="sec sec--sage" id="prenota-search">
+    <div class="wrap hero__grid">
+      <div>
+        <h2>Prenota il tuo <em class="ed-italic">GentleTest gratuito</em> (1 ora in cabina).</h2>
+        <p class="subhead">
+          È gratuito ma a <strong>posti limitati</strong>, perché dedichiamo un'ora reale a ogni persona (analisi pelle/pelo, prova pratica con Protocollo 2 Joule e piano su misura). Entro 24 ore lavorative ti richiama un operatore solo per fissare l'orario. Nessuna vendita al telefono.
+        </p>
+        <ul class="icon-list">
+          <li>
+            <Icon name="clock" size={18} />
+            <span>1 ora completa dedicata in cabina, senza correre</span>
+          </li>
+          <li>
+            <Icon name="shield" size={18} />
+            <span>Nessun obbligo di acquisto e listino scritto da portare a casa</span>
+          </li>
+          <li>
+            <Icon name="phone" size={18} />
+            <span>Una sola chiamata entro 24 ore lavorative per scegliere l'orario</span>
+          </li>
+        </ul>
+      </div>
+
+      <LeadForm
+        idPrefix="search"
+        location="search"
+        title="Richiedi il GentleTest gratuito"
+        subtitle="Compila i campi qui sotto: ti richiamiamo entro 24 ore lavorative solo per fissare l'orario."
+        submitLabel="Richiedi il GentleTest gratuito"
+      />
+    </div>
+  </section>
+
+  <!-- Recensioni Google (5,0 su 41 recensioni) -->
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Valutazione 5,0 su 41 recensioni Google <em class="ed-italic">a Palermo.</em></h2>
+      </div>
+
+      <div class="reviews-grid">
+        <ReviewCard name="Rosy Savona" rating="Depilazione gambe · Google">
+          «Esperienza fantastica, il centro è pulito ed elegante, <strong>Serena mi ha subito messo a mio agio</strong>. Consiglio a tutti di provare il loro laser!»
+        </ReviewCard>
+        <ReviewCard name="Vincenzo Militello" rating="Depilazione corpo maschile · Google">
+          «Posto gradevole, personale professionale cordiale ed attendo alle mie esigenze. Ambiente moderno ed accogliente, <strong>prima di iniziare il trattamento mi è stata fatta una consulenza e spiegato per bene le attività da svolgere</strong> in maniera chiara e soddisfacente. Consiglio per serietà, efficacia e gentilezza.»
+        </ReviewCard>
+        <ReviewCard name="Martina" rating="Recensione Google">
+          «GentleBeam è un nuovo centro dall'ambiente elegante e rilassante, dove ci si sente accolti e seguiti dall'inizio alla fine. <strong>L'accoglienza di Gregorio è impeccabile</strong>: sempre sorridente, disponibile e attento alle esigenze dei clienti. <strong>Serena è professionale, competente</strong> e svolge ogni trattamento con grande attenzione e precisione.»
+        </ReviewCard>
+        <ReviewCard name="Giulia Marrone" rating="Recensione Google">
+          «Fin dal mio arrivo ho trovato un'accoglienza attenta, cordiale e professionale, capace di mettere subito a proprio agio. Un complimento particolare alla professionista che si è occupata del mio trattamento: <strong>precisa, delicata, competente e molto attenta</strong> durante tutto il servizio.»
+        </ReviewCard>
+      </div>
+
+      <div class="reviews-foot">
+        <p class="note">
+          <em>Recensioni pubbliche dalla scheda Google di Gentle Beam (5,0 su 41 recensioni). Tempi e risultati variano in base a pelle, fototipo e zona trattata.</em>
+        </p>
+        <a class="text-link inline-link-ico" href={GOOGLE_URL} target="_blank" rel="noopener">
+          <span>Leggi tutte le 41 recensioni su Google</span>
+          <Icon name="external" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 FAQ essenziali -->
+  <section class="sec sec--bordeaux">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Domande frequenti</h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>1. Il GentleTest costa davvero 0 €?</h3>
+          <p>
+            Sì. È gratuito e dura un'ora in cabina, senza obbligo di acquisto. I posti sono limitati per non ridurre mai il tempo dedicato a ciascuna persona.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>2. Posso fare anche solo sedute singole senza comprare un pacchetto?</h3>
+          <p>
+            Certo. Puoi pagare una seduta alla volta secondo il listino pubblicato sopra, oppure scegliere un pacchetto da 5 o 10 sedute (coperto dalla Garanzia 100% e rateizzabile con InPrime Pay).
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>3. Quante sedute servono di solito?</h3>
+          <p>
+            Dipende da zona, fototipo e tipo di pelo: durante il GentleTest analizziamo il tuo caso reale e ti diamo una stima onesta, inclusi gli eventuali 1-2 richiami annuali di mantenimento.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>4. Dove si trova esattamente il centro?</h3>
+          <p>
+            Siamo in <strong>Via Giuseppe Sciuti 109, Palermo</strong> (zona Notarbartolo / Libertà), aperti da martedì a sabato dalle 10:00 alle 19:00.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto reali del centro prima del footer -->
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Il centro Gentle Beam in <em class="ed-italic">Via Giuseppe Sciuti 109, Palermo.</em></h2>
+        <p class="ico-row">
+          <Icon name="pin" size={18} />
+          <span>Via Giuseppe Sciuti 109, zona Notarbartolo / Libertà · Mar-Sab 10:00-19:00</span>
+        </p>
+      </div>
+
+      <div class="photo-strip photo-strip--2">
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-ingresso.webp"
+            alt="Ingresso esterno luminoso di Gentle Beam in Via Giuseppe Sciuti 109 a Palermo"
+            width="900"
+            height="1200"
+            loading="lazy"
+            style="object-position: center 45%;"
+          />
+          <figcaption>La vetrina su strada in Via Giuseppe Sciuti 109, Palermo.</figcaption>
+        </figure>
+
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-reception.webp"
+            alt="Reception e sala accoglienza Gentle Beam con linea Vagheggi"
+            width="1200"
+            height="1600"
+            loading="lazy"
+          />
+          <figcaption>Accoglienza riservata, pulita ed elegante fin dal primo ingresso.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div slot="sticky-bar" id="ep-bar" class="ep-bar" role="region" aria-label="Prenotazione rapida GentleTest">
+    <p class="ep-bar__txt">GentleTest 1h · Gratis (posti limitati)</p>
+    <a class="btn ep-bar__btn" href="#prenota-search">Prenota ora</a>
+  </div>
+</BaseLayout>

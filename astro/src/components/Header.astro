@@ -1,0 +1,95 @@
+---
+interface Props {
+  mode?: 'full' | 'minimal' | 'none';
+  current?: 'home' | 'gentletest' | 'listino' | 'contatti' | 'altro';
+}
+
+const { mode = 'full', current = 'altro' } = Astro.props;
+---
+
+{mode !== 'none' && (
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="site-header__brand" href="/" aria-label="Gentle Beam - Torna alla Home">
+        <img
+          src="/gentletest/images/logo-trimmed.webp"
+          alt="Gentle Beam"
+          width="480"
+          height="151"
+          class="site-header__logo"
+        />
+      </a>
+
+      {mode === 'full' && (
+        <>
+          <nav class="site-header__nav" aria-label="Navigazione principale">
+            <ul class="site-header__links">
+              <li>
+                <a href="/gentletest/" aria-current={current === 'gentletest' ? 'page' : undefined}>
+                  GentleTest
+                </a>
+              </li>
+              <li>
+                <a href="/gentletest/epilazione-laser-palermo" aria-current={current === 'listino' ? 'page' : undefined}>
+                  Metodo e Listino
+                </a>
+              </li>
+              <li>
+                <a href="/gentletest/contatti" aria-current={current === 'contatti' ? 'page' : undefined}>
+                  Contatti
+                </a>
+              </li>
+            </ul>
+            <a class="btn site-header__cta" href="/gentletest/#prenota">
+              Prenota il GentleTest
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            id="nav-toggle"
+            class="nav-toggle"
+            aria-expanded="false"
+            aria-controls="nav-mobile"
+            aria-label="Apri menu di navigazione"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </>
+      )}
+    </div>
+
+    {mode === 'full' && (
+      <nav id="nav-mobile" class="nav-mobile" aria-label="Menu mobile">
+        <ul class="nav-mobile__list">
+          <li>
+            <a href="/gentletest/" aria-current={current === 'gentletest' ? 'page' : undefined}>
+              GentleTest
+            </a>
+          </li>
+          <li>
+            <a href="/gentletest/epilazione-laser-palermo" aria-current={current === 'listino' ? 'page' : undefined}>
+              Metodo e Listino
+            </a>
+          </li>
+          <li>
+            <a href="/gentletest/contatti" aria-current={current === 'contatti' ? 'page' : undefined}>
+              Contatti
+            </a>
+          </li>
+        </ul>
+        <a class="btn btn--full" href="/gentletest/#prenota">
+          Prenota il GentleTest
+        </a>
+      </nav>
+    )}
+  </header>
+)}

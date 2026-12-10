@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pagina non trovata | Gentle Beam Palermo"
+  description="La pagina che cercavi non è disponibile. Torna alla Home di Gentle Beam o scopri il GentleTest gratuito a Palermo."
+  robots="noindex"
+  headerMode="minimal"
+  compactFooter={true}
+  showWhatsApp={false}
+>
+  <section class="sec sec--warm doc">
+    <div class="wrap wrap--narrow">
+      <span class="kicker num">ERRORE 404</span>
+      <h1>Questa pagina non è disponibile.</h1>
+      <p class="subhead">
+        Il collegamento potrebbe essere vecchio oppure l'indirizzo potrebbe contenere un errore di battitura. Qui trovi subito le pagine principali:
+      </p>
+      <ul class="list" style="margin: 1.5rem 0 2rem;">
+        <li><a href="/gentletest/"><strong>GentleTest gratuito</strong>: prova su zona reale e preventivo trasparente</a></li>
+        <li><a href="/gentletest/epilazione-laser-palermo/"><strong>Epilazione Laser a Palermo</strong>: metodo, prezzi e garanzia</a></li>
+        <li><a href="/gentletest/cos-e-gentlebeam/"><strong>Cos'è Gentle Beam</strong>: tecnologia e protocollo 2 Joule</a></li>
+        <li><a href="/gentletest/contatti/"><strong>Contatti e sede</strong>: orari, indirizzo e prenotazione</a></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="/gentletest/">Vai al GentleTest gratuito</a>
+        <a class="btn btn--outline" href="/">Torna alla Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

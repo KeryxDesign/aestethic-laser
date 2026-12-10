@@ -1,0 +1,576 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import JouleGraphic from '../components/JouleGraphic.astro';
+import PriceTables from '../components/PriceTables.astro';
+import MapGate from '../components/MapGate.astro';
+import Icon from '../components/Icon.astro';
+import GaranziaSeal from '../components/GaranziaSeal.astro';
+
+const WA_URL = "https://wa.me/393923038077?text=Ciao%2C%20vorrei%20informazioni%20sul%20GentleTest";
+const GOOGLE_URL = "https://share.google/Pz4uVPTGSULT6Tm09";
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Fa male?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con il Protocollo 2 Joule su laser a diodo 808 nm non imponiamo mai potenze fisse: partiamo da un livello prudente e saliamo di 2 Joule alla volta ascoltando la tua pelle, così trovi il punto esatto tra comfort ed efficacia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Perché il GentleTest è gratuito se dura un'ora?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Perché crediamo che prima di fidarti delle nostre parole tu debba provare il metodo sulla tua pelle. Per garantire un'ora dedicata a ogni persona senza correre, i posti gratuiti sono limitati."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto costa dopo il GentleTest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puoi scegliere sedute singole (donna 20-80 €, uomo 20-90 €), pacchetti zona da 5 o 10 sedute oppure percorsi Full Body, anche rateizzabili con InPrime Pay. Tutto il listino è pubblicato in pagina."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L'epilazione laser è definitiva per sempre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "È permanente, non definitiva per sempre: riduce stabilmente i peli, e nel tempo servono 1-2 sedute di richiamo all'anno per mantenere il risultato."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come funziona la Garanzia 100% Soddisfatta o Rimborsata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sui percorsi a pacchetto da 5 o 10 sedute documentiamo i progressi con foto comparative prima e dopo. Se a fine percorso non sei soddisfatta della riduzione peli, puoi scegliere il rimborso completo oppure sedute aggiuntive gratuite."
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="GentleTest gratuito a Palermo | Epilazione laser Protocollo 2 Joule | Gentle Beam"
+  description="Epilazione laser a Palermo tarata sulla tua pelle, 2 Joule alla volta. Provala gratis per un'ora prima di decidere. Garanzia 100% Soddisfatta o Rimborsata sui pacchetti."
+  canonical="https://gentlebeam.it/gentletest/"
+  current="gentletest"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <!-- Hero + Form sopra la piega -->
+  <section class="sec sec--plum hero hero--overlay" id="prenota" style="--hero-img: url('/gentletest/images/hero-persona.webp'); --hero-pos: center 22%;">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="kicker">GENTLETEST GRATUITO · PALERMO, VIA GIUSEPPE SCIUTI 109</span>
+        <h1>Pelle sensibile o brutte esperienze con altri laser? <em class="ed-italic">Provalo gratis 2 Joule alla volta</em> prima di decidere.</h1>
+        <p class="subhead">
+          Una prova gratuita di circa un'ora (45-60 minuti in base alle zone da testare) per chi ha la pelle delicata o ha già buttato soldi altrove: analisi pelle/pelo, test pratico con <strong>Protocollo 2 Joule</strong> e piano su misura. Zero obblighi, nessuna vendita al telefono.
+        </p>
+
+        <ul class="icon-list">
+          <li>
+            <Icon name="clock" size={18} />
+            <span><strong>Circa 1 ora in cabina (45-60 min):</strong> laser a diodo 808 nm con estetista qualificata, non una chiacchierata lampo da 10 minuti.</span>
+          </li>
+          <li>
+            <Icon name="shield" size={18} />
+            <span><strong>Gratuito, zero obblighi:</strong> niente pacchetti forzati né finanziamenti da firmare in cabina.</span>
+          </li>
+          <li>
+            <Icon name="phone" size={18} />
+            <span><strong>Scegli tu il canale:</strong> ti contattiamo entro 24 ore lavorative per chiamata o WhatsApp solo per fissare l'orario.</span>
+          </li>
+        </ul>
+      </div>
+
+      <LeadForm
+        idPrefix="hero"
+        location="hero"
+        title="Richiedi il tuo GentleTest gratuito"
+        subtitle="Lascia i tuoi dati: una persona del team di Via Sciuti ti contatterà entro 24 ore lavorative (chiamata o WhatsApp, come scegli qui sotto) solo per fissare giorno e ora."
+        submitLabel="Richiedi il mio GentleTest gratuito"
+      />
+    </div>
+  </section>
+
+  <!-- Recensioni Google (5,0 su 41 recensioni) -->
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>5,0 su 41 recensioni Google: <em class="ed-italic">la voce di chi ci conosce di persona.</em></h2>
+      </div>
+
+      <div class="reviews-grid">
+        <ReviewCard name="Rosy Savona" rating="Depilazione gambe · Google">
+          «Esperienza fantastica, il centro è pulito ed elegante, <strong>Serena mi ha subito messo a mio agio</strong>. Consiglio a tutti di provare il loro laser!»
+        </ReviewCard>
+        <ReviewCard name="Vincenzo Militello" rating="Depilazione corpo maschile · Google">
+          «Posto gradevole, personale professionale cordiale ed attendo alle mie esigenze. Ambiente moderno ed accogliente, <strong>prima di iniziare il trattamento mi è stata fatta una consulenza e spiegato per bene le attività da svolgere</strong> in maniera chiara e soddisfacente. Consiglio per serietà, efficacia e gentilezza.»
+        </ReviewCard>
+        <ReviewCard name="Martina" rating="Recensione Google">
+          «GentleBeam è un nuovo centro dall'ambiente elegante e rilassante, dove ci si sente accolti e seguiti dall'inizio alla fine. <strong>L'accoglienza di Gregorio è impeccabile</strong>: sempre sorridente, disponibile e attento alle esigenze dei clienti. <strong>Serena è professionale, competente</strong> e svolge ogni trattamento con grande attenzione e precisione.»
+        </ReviewCard>
+        <ReviewCard name="Giulia Marrone" rating="Recensione Google">
+          «Fin dal mio arrivo ho trovato un'accoglienza attenta, cordiale e professionale, capace di mettere subito a proprio agio. Un complimento particolare alla professionista che si è occupata del mio trattamento: <strong>precisa, delicata, competente e molto attenta</strong> durante tutto il servizio.»
+        </ReviewCard>
+        <ReviewCard name="Federica Prezzemolo" rating="Recensione Google">
+          «Centro qualificato, Serena, la seguo ovunque. <strong>Una professionista per il laser</strong> e per la pedicure. Lo percepisci al primo contatto.»
+        </ReviewCard>
+        <ReviewCard name="Rita La Corte" rating="Depilazione gambe · Google">
+          «Locale pulitissimo, atmosfera rilassante, personale cordiale, attentissimo e <strong>Serena professionale e gentilissima</strong>!»
+        </ReviewCard>
+      </div>
+
+      <div class="reviews-foot">
+        <p class="note">
+          <em>Recensioni pubbliche dalla scheda Google di Gentle Beam (5,0 su 41 recensioni). Tempi e risultati variano in base a pelle, fototipo e zona trattata.</em>
+        </p>
+        <a class="text-link inline-link-ico" href={GOOGLE_URL} target="_blank" rel="noopener">
+          <span>Vedi tutte le 41 recensioni su Google</span>
+          <Icon name="external" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabella comparativa (Exposé) -->
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Perché tante persone a Palermo arrivano da noi <em class="ed-italic">dopo essersi pentite di una catena.</em></h2>
+        <p>
+          Se hai già cercato un centro laser in città, conosci il copione: consulenze gratuite da dieci minuti che finiscono con un contratto da firmare subito, decine di telefonate se chiedi tempo per pensarci, e in cabina una fretta tale da farti uscire o con la pelle arrossata o con la sensazione che il laser non abbia fatto nulla.
+        </p>
+        <p>
+          Ecco la differenza concreta tra il modello standard e il modo in cui lavoriamo in Via Sciuti:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Cosa succede</th>
+              <th scope="col">Catene a potenza fissa</th>
+              <th scope="col" class="col-gb">Metodo Gentle Beam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Prima visita gratuita</strong></td>
+              <td>
+                <div class="compare-cell compare-cell--muted">
+                  <Icon name="x" size={18} />
+                  <span>10-15 minuti di colloquio commerciale per vendere subito un pacchetto o un finanziamento</span>
+                </div>
+              </td>
+              <td class="col-gb">
+                <div class="compare-cell">
+                  <Icon name="check" size={18} />
+                  <span><strong>1 ora vera in cabina</strong> (GentleTest): analisi pelle/pelo, prova pratica con laser e piano trasparente</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Regolazione del laser</strong></td>
+              <td>
+                <div class="compare-cell compare-cell--muted">
+                  <Icon name="x" size={18} />
+                  <span>Parametri standard uguali per tutte: se brucia devi sopportare, se è troppo basso non fa effetto</span>
+                </div>
+              </td>
+              <td class="col-gb">
+                <div class="compare-cell">
+                  <Icon name="check" size={18} />
+                  <span><strong>Protocollo 2 Joule:</strong> partiamo prudenti e saliamo di 2 Joule alla volta ascoltando le tue sensazioni zona per zona</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Ritmo in cabina</strong></td>
+              <td>
+                <div class="compare-cell compare-cell--muted">
+                  <Icon name="x" size={18} />
+                  <span>Sedute cronometrate a catena di montaggio</span>
+                </div>
+              </td>
+              <td class="col-gb">
+                <div class="compare-cell">
+                  <Icon name="check" size={18} />
+                  <span>Nessuna fretta: il tempo dedicato alla cliente fa parte del trattamento</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Se i peli ricrescono</strong></td>
+              <td>
+                <div class="compare-cell compare-cell--muted">
+                  <Icon name="x" size={18} />
+                  <span>Nessun rimborso dopo aver speso 1.000-2.500 €</span>
+                </div>
+              </td>
+              <td class="col-gb">
+                <div class="compare-cell">
+                  <Icon name="check" size={18} />
+                  <span><strong>Garanzia 100% Soddisfatta o Rimborsata</strong> sui pacchetti, con foto comparative prima e dopo</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Dopo che lasci il numero</strong></td>
+              <td>
+                <div class="compare-cell compare-cell--muted">
+                  <Icon name="x" size={18} />
+                  <span>Chiamate insistenti e pressioni per farti decidere</span>
+                </div>
+              </td>
+              <td class="col-gb">
+                <div class="compare-cell">
+                  <Icon name="check" size={18} />
+                  <span><strong>Una chiamata entro 24 ore lavorative</strong> solo per fissare l'orario. Zero vendita al telefono</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Il meccanismo: Protocollo 2 Joule -->
+  <section class="sec sec--bordeaux">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Come funziona il <em class="ed-italic">Protocollo 2 Joule</em> (e perché evita sia il dolore sia le sedute inutili).</h2>
+          <p>
+            Chi lavora nel laser da più di dieci anni lo sa bene: non esistono due pelli uguali, e nemmeno due zone uguali sullo stesso corpo. Quello che sulle gambe è piacevole, sull'inguine o sulle ascelle può diventare fastidioso.
+          </p>
+          <p>
+            Per questo Gregorio Pillitteri, fondatore di Gentle Beam, ha impostato un metodo semplice e rigoroso: <strong>non è la cliente che deve resistere alla macchina, è la macchina che si adatta alla cliente.</strong>
+          </p>
+        </div>
+
+        <figure class="media-fig media-fig--wide">
+          <img
+            src="/gentletest/images/serena.webp"
+            alt="Serena in cabina da Gentle Beam"
+            width="1280"
+            height="768"
+            loading="lazy"
+          />
+          <figcaption>Serena in cabina: ogni aumento di energia viene concordato ascoltando la sensazione reale sulla pelle.</figcaption>
+        </figure>
+      </div>
+
+      <JouleGraphic />
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-item__num">Step 1</span>
+          <h3>Partenza prudente</h3>
+          <p>Impostiamo un livello di energia conservativo in base al tuo fototipo e allo spessore del pelo.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-item__num">Step 2</span>
+          <h3>Aumento graduale (+2 Joule)</h3>
+          <p>Saliamo di 2 Joule alla volta mentre ti chiediamo cosa senti sulla pelle, senza mai andare alla cieca.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-item__num">Step 3</span>
+          <h3>Punto di equilibrio</h3>
+          <p>Ci fermiamo esattamente dove il calore colpisce il follicolo in modo efficace, restando pienamente tollerabile per te.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-item__num">Step 4</span>
+          <h3>Taratura zona per zona</h3>
+          <p>Registriamo i tuoi parametri reali sulla scheda personale e li adeguiamo seduta dopo seduta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cosa succede nell'ora del GentleTest (4 passi + Reason Why) -->
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Un'ora intera in cabina, gratis. <em class="ed-italic">Ecco cosa facciamo passo per passo.</em></h2>
+          <p>
+            So cosa potresti pensare: <em>"Se è gratuito, dov'è la fregatura?"</em>
+          </p>
+          <p>
+            Nessuna fregatura, solo buon senso. Crediamo che prima di spendere centinaia di euro su un percorso laser tu abbia il diritto di <strong>provarlo sulla tua pelle</strong>, conoscere chi ti tratterà e sapere al centesimo quanto costa.
+          </p>
+          <p>Nell'ora del GentleTest facciamo quattro cose concrete:</p>
+        </div>
+
+        <figure class="media-fig media-fig--4x3">
+          <img
+            src="/gentletest/images/centro-cabina-laser.webp"
+            alt="Cabina laser principale di Gentle Beam con lettino e macchinario a diodo"
+            width="1200"
+            height="900"
+            loading="lazy"
+          />
+          <figcaption>La cabina laser in Via Sciuti 109 dove svolgiamo l'ora completa del GentleTest con il macchinario a diodo.</figcaption>
+        </figure>
+      </div>
+
+      <ol class="timeline-steps">
+        <li class="timeline-step">
+          <span class="timeline-step__num" aria-hidden="true">01</span>
+          <div class="timeline-step__body">
+            <h3>Ascolto e analisi pelle/pelo</h3>
+            <p>Verifichiamo fototipo, zona, eventuali trattamenti passati e controindicazioni reali.</p>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <span class="timeline-step__num" aria-hidden="true">02</span>
+          <div class="timeline-step__body">
+            <h3>Prova pratica con Protocollo 2 Joule</h3>
+            <p>Proviamo il laser dal vivo su una zona, regolando l'energia a passi di 2 Joule per farti sentire la sensazione reale.</p>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <span class="timeline-step__num" aria-hidden="true">03</span>
+          <div class="timeline-step__body">
+            <h3>Piano personalizzato e tempi onesti</h3>
+            <p>Ti diciamo quante sedute hanno senso per il tuo caso, senza promesse irreali.</p>
+          </div>
+        </li>
+        <li class="timeline-step">
+          <span class="timeline-step__num" aria-hidden="true">04</span>
+          <div class="timeline-step__body">
+            <h3>Preventivo chiaro, da portare a casa</h3>
+            <p>Ti lasciamo il listino scritto. Decidi con calma quando vuoi, senza dover firmare nulla sul momento.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div style="margin-top: 2.5rem; max-width: var(--narrow);">
+        <h3>Perché i posti sono limitati?</h3>
+        <p>
+          Perché un GentleTest vero occupa un'ora di cabina e un'operatrice dedicata, esattamente come una seduta completa. Non possiamo farne dieci al giorno correndo. Riserviamo quindi un numero limitato di posti gratuiti in agenda per mantenere questo livello di attenzione su ogni persona.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garanzia 100% Soddisfatta o Rimborsata -->
+  <section class="sec sec--sage">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>Paura di spendere soldi e ritrovarti con i peli come prima? <em class="ed-italic">Ci mettiamo la faccia, per iscritto.</em></h2>
+          <p>
+            La delusione più frequente di chi fa il laser è finire un pacchetto, vedere ricrescita a chiazze e sentirsi rispondere <em>"eh, dipende dalla tua pelle"</em>.
+          </p>
+
+          <div class="garanzia-box" style="margin-top: 1.5rem;">
+            <GaranziaSeal uid="seal-main" />
+            <div>
+              <h3>Sui percorsi a pacchetto (5 o 10 sedute) di Gentle Beam funziona in modo diverso:</h3>
+              <ul class="plain-list" style="margin-top: 0.75rem;">
+                <li>All'inizio e alla fine del percorso documentiamo la zona con <strong>foto comparative</strong> in cabina.</li>
+                <li>Se a fine percorso la riduzione dei peli documentata non ti soddisfa, <strong>scegli tu</strong>: ottieni il <strong>rimborso completo</strong> di quanto pagato, oppure <strong>sedute aggiuntive gratuite</strong> fino al risultato concordato.</li>
+              </ul>
+              <p>
+                Nessuna clausola nascosta in carattere microscopico. Puoi leggere tutte le condizioni chiare nella pagina dedicata: <a href="/gentletest/regolamento-garanzia" style="color: var(--plum); font-weight: 700;">Leggi il Regolamento Garanzia</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-fig media-fig--wide">
+          <img
+            src="/gentletest/images/gambe-lisce.webp"
+            alt="Risultato monitorato sui percorsi a pacchetto"
+            width="1280"
+            height="846"
+            loading="lazy"
+          />
+          <figcaption>I progressi sui percorsi a pacchetto vengono monitorati con foto comparative trasparenti.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Onestà prima di tutto (Sell Against Type) -->
+  <section class="sec sec--paper">
+    <div class="wrap wrap--narrow">
+      <h2>Una cosa che quasi nessun centro laser ti dice: <em class="ed-italic">"permanente" non vuol dire "zero peli per tutta la vita".</em></h2>
+      <p>
+        Preferiamo dirtelo prima che tu metta piede in cabina: l'epilazione laser produce una riduzione progressiva e duratura dei peli, ma il corpo umano è vivo. Cambiamenti ormonali, gravidanze o il normale ciclo biologico possono far comparire qualche pelo nuovo nel tempo.
+      </p>
+      <p>
+        Dopo il percorso principale, nella maggior parte dei casi bastano <strong>1 o 2 sedute di mantenimento all'anno</strong> per conservare il risultato. Chi ti promette zero peli per sempre in quattro sedute, senza alcun richiamo futuro, ti sta vendendo uno slogan, non la realtà.
+      </p>
+    </div>
+  </section>
+
+  <!-- Listino trasparente completo -->
+  <section class="sec sec--peach" id="listino">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Prezzi chiari, pubblicati qui. <em class="ed-italic">Nessuna sorpresa in sede.</em></h2>
+        <p>
+          Puoi scegliere sedute singole senza impegno, pacchetti su singole zone (5 o 10 sedute) oppure i percorsi <strong>Full Body</strong> con risparmio dedicato. Sui pacchetti è disponibile il <strong>pagamento rateizzabile con InPrime Pay</strong>.
+        </p>
+      </div>
+
+      <PriceTables />
+
+      <p class="note" style="margin-top: 1.25rem;">
+        <em>Nota pagamenti: tutti i pacchetti sono pagabili anche con pagamento rateizzabile con InPrime Pay.</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- 5 FAQ reali -->
+  <section class="sec sec--bordeaux">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Domande che ci fanno spesso <em class="ed-italic">prima di prenotare.</em></h2>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>1. Il GentleTest è davvero gratuito? Devo comprare qualcosa alla fine?</h3>
+          <p>
+            Sì, è completamente gratuito e non comporta alcun obbligo di acquisto. Dura un'ora vera in cabina proprio perché vogliamo che tu possa testare il metodo sulla tua pelle e poi decidere in totale libertà.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>2. Il laser fa male o rischia di scottarmi la pelle?</h3>
+          <p>
+            Con il Protocollo 2 Joule partiamo sempre da un'energia prudente e saliamo di 2 Joule alla volta ascoltando le tue sensazioni. Nella maggior parte delle zone avverti solo un calore leggero e controllato. Se un punto è più sensibile, regoliamo subito il parametro.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>3. Se lascio il numero, mi chiamerete dieci volte per vendermi un pacchetto?</h3>
+          <p>
+            No. Riceverai una sola chiamata da un operatore del centro entro 24 ore lavorative per concordare giorno e orario del tuo GentleTest. Nessuna vendita al telefono, nessuna insistenza.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>4. Come devo preparare la pelle prima del GentleTest?</h3>
+          <p>
+            Passa il rasoio sulla zona che vuoi provare circa 24 ore prima dell'appuntamento. Evita ceretta, pinzette o epilatori elettrici nelle settimane precedenti, così il follicolo è pronto per la prova. Non applicare creme, oli o deodoranti prima di venire in cabina.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>5. Funziona anche su pelle scura o abbronzata, oppure sui peli chiari?</h3>
+          <p>
+            Durante il GentleTest valutiamo proprio il tuo fototipo e il contrasto del pelo. Sui peli bianchi, rossi o molto biondi il laser è meno efficace: se il tuo caso non è adatto al laser te lo diciamo apertamente in cabina, prima che tu spenda un solo euro.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Il centro in Via Sciuti 109 (3 foto reali) -->
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Il centro in <em class="ed-italic">Via Sciuti 109.</em></h2>
+        <p>
+          Prima di prenotare puoi vedere subito dove ti accoglieremo: spazi puliti, luminosi e riservati nel cuore della zona Notarbartolo / Libertà.
+        </p>
+      </div>
+
+      <div class="photo-strip photo-strip--3">
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-ingresso.webp"
+            alt="Ingresso esterno luminoso di Gentle Beam, Via Giuseppe Sciuti 109, Palermo"
+            width="900"
+            height="1200"
+            loading="lazy"
+            style="object-position: center 45%;"
+          />
+          <figcaption>Ingresso su Via Giuseppe Sciuti 109, Palermo.</figcaption>
+        </figure>
+
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-cabina-calda.webp"
+            alt="Cabina trattamenti a luce calda naturale da Gentle Beam"
+            width="1200"
+            height="1600"
+            loading="lazy"
+          />
+          <figcaption>Cabina trattamenti a luce calda, riservata e silenziosa.</figcaption>
+        </figure>
+
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-reception.webp"
+            alt="Reception e sala accoglienza Gentle Beam con linea Vagheggi"
+            width="1200"
+            height="1600"
+            loading="lazy"
+          />
+          <figcaption>Reception e area accoglienza con linea professionale Vagheggi.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form finale + Dove siamo -->
+  <section class="sec sec--plum band--overlay" id="prenota-finale" style="--hero-img: url('/gentletest/images/centro-cabina-laser.webp'); --hero-pos: center 45%;">
+    <div class="wrap hero__grid">
+      <div>
+        <h2>Vuoi provarlo sulla tua pelle, <em class="ed-italic">senza impegno?</em></h2>
+        <p class="subhead">
+          Prenota ora il tuo <strong>GentleTest gratuito</strong> (1 ora dedicata in cabina, posti limitati). Entro 24 ore lavorative ti richiamiamo per fissare l'orario più comodo per te.
+        </p>
+
+        <div style="margin-top: 2rem;">
+          <h3>Dove siamo</h3>
+          <ul class="icon-list">
+            <li>
+              <Icon name="pin" size={18} />
+              <span><strong>Gentle Beam</strong> · Via Giuseppe Sciuti 109, 90144 Palermo</span>
+            </li>
+            <li>
+              <Icon name="clock" size={18} />
+              <span>Orari: Mar-Sab 10:00-19:00</span>
+            </li>
+            <li>
+              <Icon name="phone" size={18} />
+              <span>
+                Telefono: <a href="tel:+393923038077" class="num">+39 392 303 8077</a> ·
+                <a href={WA_URL} target="_blank" rel="noopener">WhatsApp</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <MapGate title="Mappa centro Gentle Beam Palermo" />
+        </div>
+      </div>
+
+      <LeadForm
+        idPrefix="bottom"
+        location="bottom"
+        title="Richiedi il tuo GentleTest gratuito"
+        subtitle="Lascia i tuoi dati. Un operatore del centro ti richiamerà entro 24 ore lavorative solo per scegliere giorno e ora. Nessuna pressione, nessuna vendita al telefono."
+        submitLabel="Richiedi il mio GentleTest gratuito"
+      />
+    </div>
+  </section>
+</BaseLayout>

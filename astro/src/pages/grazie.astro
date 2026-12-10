@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const WA_URL = "https://wa.me/393923038077?text=Ciao%2C%20vorrei%20informazioni%20sul%20GentleTest";
+---
+
+<BaseLayout
+  title="Richiesta ricevuta | Gentle Beam Palermo"
+  description="Abbiamo ricevuto la tua richiesta per il GentleTest gratuito da Gentle Beam a Palermo. Ti richiameremo entro 24 ore lavorative."
+  robots="noindex"
+  headerMode="minimal"
+  compactFooter={true}
+>
+  <section class="sec sec--warm doc">
+    <div class="wrap wrap--narrow">
+      <div class="grazie-badge" aria-hidden="true">
+        <Icon name="check" size={28} />
+      </div>
+      <span class="kicker">RICHIESTA RICEVUTA</span>
+      <h1>Grazie, abbiamo ricevuto la tua richiesta per il GentleTest.</h1>
+      <p class="subhead">
+        <strong>Entro 24 ore lavorative una persona del nostro team in Via Sciuti ti contatterà sul canale che hai scelto (chiamata o WhatsApp) per fissare giorno e ora del tuo GentleTest.</strong>
+      </p>
+
+      <div class="doc-box">
+        <h2>Solo per fissare l'orario, senza pressioni.</h2>
+        <p>
+          L'appuntamento serve a farti provare il laser con calma sulla tua pelle per un'ora intera in cabina: nessun obbligo di firmare pacchetti né finanziamenti.
+        </p>
+      </div>
+
+      <h2>Vuoi anticipare o hai una domanda rapida?</h2>
+      <ul class="icon-list">
+        <li>
+          <Icon name="message" size={18} />
+          <span>
+            <strong>Scrivici subito su WhatsApp</strong> indicando i giorni o le fasce orarie più comode per te:
+            <a href={WA_URL} target="_blank" rel="noopener">Apri WhatsApp</a>
+          </span>
+        </li>
+        <li>
+          <Icon name="phone" size={18} />
+          <span>
+            <strong>Preferisci chiamare direttamente il centro?</strong> <a href="tel:+393923038077" class="num">+39 392 303 8077</a>
+          </span>
+        </li>
+      </ul>
+
+      <h2>Come prepararti al GentleTest (promemoria pratico)</h2>
+      <p>
+        Quando fisseremo la data, ricorda di passare il rasoio sulla zona da provare circa 24 ore prima dell'appuntamento (evitando ceretta o pinzetta nelle settimane precedenti) e di non applicare creme o oli il giorno della prova.
+      </p>
+
+      <h2>Dove ci troviamo</h2>
+      <ul class="icon-list">
+        <li>
+          <Icon name="pin" size={18} />
+          <span><strong>Gentle Beam</strong> · Via Giuseppe Sciuti 109, 90144 Palermo</span>
+        </li>
+        <li>
+          <Icon name="clock" size={18} />
+          <span>Orari: Mar-Sab 10:00-19:00</span>
+        </li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn--outline" href="/">Torna alla Home</a>
+        <a class="text-link" href="/gentletest/regolamento-garanzia">Leggi il Regolamento Garanzia</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

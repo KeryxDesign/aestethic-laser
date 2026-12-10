@@ -36,14 +36,15 @@ if (!empty($_POST['website'])) { header('Location: /gentletest/grazie'); exit; }
 $nome     = trim($_POST['nome'] ?? '');
 $email    = trim($_POST['email'] ?? '');
 $telefono = trim($_POST['telefono'] ?? '');
+$zona     = trim($_POST['zona'] ?? '');
+$contatto = trim($_POST['contatto_preferito'] ?? 'Chiamata telefonica');
+$pagina   = trim($_POST['pagina'] ?? '');
 $consenso = ((($_POST['marketing'] ?? '')) === 'si'); // consenso marketing facoltativo
 
 // Spunta privacy obbligatoria: la chiedono i moduli che la mostrano, con ?privacy=richiesta
-// nell'action (oggi la landing /gentletest/epilazione-laser-palermo). Il modulo di
-// /gentletest/ ha solo l'informativa, senza spunta: per lui la regola non scatta.
 $privacyRichiesta = ((($_GET['privacy'] ?? '')) === 'richiesta');
 $privacy = ((($_POST['privacy'] ?? '')) === 'si');
-$ritorno = $privacyRichiesta ? '/gentletest/epilazione-laser-palermo#prenota' : '/gentletest/#prenota';
+$ritorno = ($pagina === 'search') ? '/gentletest/epilazione-laser-palermo#prenota' : '/gentletest/#prenota';
 
 if ($nome === '' || $telefono === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)
     || ($privacyRichiesta && !$privacy)) {
@@ -58,6 +59,8 @@ $body = "Nuova richiesta di GentleTest dal sito:\n\n"
       . "Nome: " . htmlspecialchars($nome) . "\n"
       . "Email: " . htmlspecialchars($email) . "\n"
       . "Telefono: " . htmlspecialchars($telefono) . "\n"
+      . ($zona !== '' ? "Zona di interesse: " . htmlspecialchars($zona) . "\n" : '')
+      . "Contatto preferito: " . htmlspecialchars($contatto) . "\n"
       . "Consenso marketing: " . ($consenso ? 'si' : 'no') . "\n"
       . ($privacyRichiesta ? "Spunta privacy: si\n" : '');
 $headers = "From: GentleTest <sito@gentlebeam.it>\r\n"

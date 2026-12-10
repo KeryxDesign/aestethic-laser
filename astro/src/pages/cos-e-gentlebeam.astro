@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import GaranziaSeal from '../components/GaranziaSeal.astro';
+---
+
+<BaseLayout
+  title="Cos'è Gentle Beam | La storia e il Protocollo 2 Joule a Palermo"
+  description="Più di dieci anni nel mondo del laser, per costruire un centro a Palermo dove non si corre mai. Scopri la storia di Gregorio Pillitteri e il Protocollo 2 Joule."
+  canonical="https://gentlebeam.it/gentletest/cos-e-gentlebeam"
+  current="altro"
+>
+  <section class="sec sec--bordeaux hero hero--overlay" style="--hero-img: url('/gentletest/images/centro-reception.webp'); --hero-pos: center 35%;">
+    <div class="wrap">
+      <div class="hero__copy">
+        <span class="kicker">LA NOSTRA STORIA · PALERMO</span>
+        <h1>Più di dieci anni nel mondo del laser, per costruire un centro dove <em class="ed-italic">non si corre mai.</em></h1>
+        <p class="subhead">
+          Gentle Beam nasce a Palermo dall'esperienza diretta di Gregorio Pillitteri e da una domanda molto semplice: perché deve essere la cliente ad adattarsi alla macchina, e non il contrario?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap wrap--narrow">
+      <h2>Dal lato tecnico delle macchine alla <em class="ed-italic">cura reale in cabina.</em></h2>
+      <p>
+        Prima di aprire Gentle Beam in Via Giuseppe Sciuti, Gregorio Pillitteri ha lavorato nel settore dell'epilazione laser per più di dieci anni, partendo dalla vendita delle tecnologie fino a diventare imprenditore con macchinari propri.
+      </p>
+      <p>
+        Quegli anni gli hanno fatto vedere da vicino cosa funziona davvero e cosa, invece, stanca le clienti: centri sempre di corsa, parametri standard copiati da una persona all'altra, promesse miracolistiche e pacchetti venduti con la fretta di chiudere la giornata.
+      </p>
+      <p>
+        Da lì è nata l'idea di <strong>Gentle Beam</strong> e del suo simbolo, la <strong>farfalla</strong>: unire efficacia tecnica e delicatezza vera sulla pelle.
+      </p>
+
+      <blockquote class="quote-block">
+        <p>«Non vogliamo correre in cabina. Il tempo dedicato alla cliente fa parte del trattamento.»</p>
+        <cite>Gregorio Pillitteri, fondatore di Gentle Beam</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap split">
+      <div>
+        <h2>Come lavoriamo ogni giorno <em class="ed-italic">in Via Sciuti.</em></h2>
+        <ul class="icon-list">
+          <li>
+            <Icon name="sliders" size={18} />
+            <span>
+              <strong>Protocollo 2 Joule:</strong> non imponiamo mai la potenza standard della macchina. Partiamo da un livello prudente e aumentiamo l'energia a passi di <strong>2 Joule</strong>, ascoltando le sensazioni della persona zona per zona fino a trovare il miglior equilibrio tra comfort ed efficacia.
+            </span>
+          </li>
+          <li>
+            <Icon name="shield" size={18} />
+            <span>
+              <strong>Cabina a norma e attenzione all'igiene:</strong> ambienti puliti, strumenti controllati e un'accoglienza calma, in cui puoi fare tutte le domande che vuoi.
+            </span>
+          </li>
+          <li>
+            <Icon name="clock" size={18} />
+            <span>
+              <strong>Prima provi, poi decidi:</strong> <em>«Prima di fidarti di quello che diciamo, provalo sulla tua pelle.»</em> È per questo che esiste il GentleTest gratuito di un'ora.
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="media-fig media-fig--arch">
+        <img
+          src="/gentletest/images/centro-reception.webp"
+          alt="Reception e sala accoglienza Gentle Beam in Via Sciuti 109 con linea Vagheggi"
+          width="1200"
+          height="1600"
+          loading="lazy"
+        />
+        <figcaption>La reception e sala accoglienza in Via Sciuti 109: qui ci prendiamo tutto il tempo per ascoltarti prima di iniziare.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec--plum">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>Crediamo nel metodo al punto da <em class="ed-italic">metterlo per iscritto.</em></h2>
+      </div>
+
+      <div class="garanzia-box">
+        <GaranziaSeal uid="seal-cose" />
+        <div>
+          <h3>Garanzia 100% Soddisfatta o Rimborsata</h3>
+          <p>
+            Tutti i nostri percorsi laser a pacchetto (5 o 10 sedute) sono coperti dalla <strong>Garanzia 100% Soddisfatta o Rimborsata</strong>: fotografiamo la zona all'inizio e alla fine del percorso. Se la riduzione dei peli documentata non ti soddisfa, scegli tu tra il rimborso completo o sedute aggiuntive gratuite.
+          </p>
+          <p>
+            <a href="/gentletest/regolamento-garanzia" style="color: var(--plum); font-weight: 700;">Leggi il Regolamento Garanzia completo</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap split">
+      <div>
+        <h2>Vieni a conoscerci <em class="ed-italic">di persona.</em></h2>
+        <p>
+          Il modo migliore per capire se Gentle Beam è il posto giusto per te è provare il <strong>GentleTest gratuito</strong> (un'ora vera in cabina, posti limitati).
+        </p>
+        <p class="ico-row">
+          <Icon name="pin" size={18} />
+          <span>Via Giuseppe Sciuti 109, 90144 Palermo · Mar-Sab 10:00-19:00</span>
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="/gentletest/#prenota">Prenota il tuo GentleTest</a>
+        </div>
+      </div>
+
+      <figure class="media-fig media-fig--arch">
+        <img
+          src="/gentletest/images/centro-ingresso.webp"
+          alt="Ingresso esterno luminoso di Gentle Beam, Via Giuseppe Sciuti 109, Palermo"
+          width="900"
+          height="1200"
+          loading="lazy"
+          style="object-position: center 45%;"
+        />
+        <figcaption>L'ingresso di Gentle Beam in Via Giuseppe Sciuti 109, zona Notarbartolo / Libertà.</figcaption>
+      </figure>
+    </div>
+  </section>
+</BaseLayout>

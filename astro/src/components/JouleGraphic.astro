@@ -1,0 +1,48 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<figure class="joule-chart" aria-label="Schema progressivo del Protocollo 2 Joule">
+  <div class="joule-chart__head">
+    <p class="joule-chart__title">Protocollo 2 Joule · Progressione graduale</p>
+    <span class="joule-chart__unit">Scala in Joule (J)</span>
+  </div>
+
+  <div class="joule-scale" role="img" aria-label="Progressione di energia: livello base prudente, +2 J, +2 J, +2 J fino alla tua soglia di equilibrio">
+    <div class="joule-bar joule-bar--1">
+      <span class="joule-bar__val">Base</span>
+      <div class="joule-bar__col"></div>
+      <span class="joule-bar__lbl">Partenza prudente</span>
+    </div>
+    <div class="joule-bar joule-bar--2">
+      <span class="joule-bar__val">+2 J</span>
+      <div class="joule-bar__col"></div>
+      <span class="joule-bar__lbl">Ascolto pelle</span>
+    </div>
+    <div class="joule-bar joule-bar--3">
+      <span class="joule-bar__val">+2 J</span>
+      <div class="joule-bar__col"></div>
+      <span class="joule-bar__lbl">Verifica zona</span>
+    </div>
+    <div class="joule-bar joule-bar--4">
+      <span class="joule-bar__val">+2 J</span>
+      <div class="joule-bar__col"></div>
+      <span class="joule-bar__lbl">Calore efficace</span>
+    </div>
+    <div class="joule-bar joule-bar--target">
+      <span class="joule-bar__val">Tua soglia</span>
+      <div class="joule-bar__col"></div>
+      <span class="joule-bar__lbl">Scheda personale</span>
+    </div>
+  </div>
+
+  <figcaption class="joule-caption">
+    {compact
+      ? "1. Partenza prudente, 2. +2 Joule graduali, 3. Equilibrio comfort/efficacia, 4. Scheda personale zona per zona."
+      : "Partiamo da un livello prudente e saliamo di 2 Joule alla volta ascoltando la tua pelle fino a fissare la tua soglia reale su ogni zona."}
+  </figcaption>
+</figure>

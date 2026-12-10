@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  idPrefix: string;
+  location: 'hero' | 'bottom' | 'search';
+  title?: string;
+  subtitle?: string;
+  submitLabel?: string;
+}
+
+const {
+  idPrefix,
+  location,
+  title = 'Richiedi il tuo GentleTest gratuito',
+  subtitle = "Lascia i tuoi dati: entro 24 ore lavorative una persona del team di Via Sciuti ti contatta (per chiamata o WhatsApp, come preferisci) solo per fissare giorno e ora.",
+  submitLabel = 'Richiedi il mio GentleTest gratuito',
+} = Astro.props;
+---
+
+<div class="form-card">
+  {title && <h2 class="form-card__title">{title}</h2>}
+  {subtitle && <p class="form-card__sub">{subtitle}</p>}
+
+  <form
+    action="/gentletest/lead.php?privacy=richiesta"
+    method="post"
+    class="form"
+    data-form-location={location}
+  >
+    <input
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="hp-field"
+    />
+    <input
+      type="hidden"
+      name="pagina"
+      value={location === 'search' ? 'search' : 'gentletest'}
+    />
+
+    <div class="form__row">
+      <label for={`${idPrefix}-nome`}>Nome e cognome</label>
+      <input
+        id={`${idPrefix}-nome`}
+        name="nome"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Es. Chiara Rossi"
+      />
+    </div>
+
+    <div class="form__row">
+      <label for={`${idPrefix}-telefono`}>Numero di telefono</label>
+      <input
+        id={`${idPrefix}-telefono`}
+        name="telefono"
+        type="tel"
+        required
+        autocomplete="tel"
+        placeholder="Es. 333 123 4567"
+      />
+    </div>
+
+    <div class="form__row">
+      <label for={`${idPrefix}-email`}>Email</label>
+      <input
+        id={`${idPrefix}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="Es. chiara@email.it"
+      />
+    </div>
+
+    <div class="form__row">
+      <label for={`${idPrefix}-zona`}>Zona che ti interessa di più (facoltativo)</label>
+      <select id={`${idPrefix}-zona`} name="zona">
+        <option value="Non lo so ancora">Non lo so ancora</option>
+        <option value="Gambe">Gambe</option>
+        <option value="Inguine">Inguine</option>
+        <option value="Ascelle">Ascelle</option>
+        <option value="Viso">Viso</option>
+        <option value="Full Body Donna">Full Body Donna</option>
+        <option value="Full Body Uomo">Full Body Uomo</option>
+        <option value="Altre zone">Altre zone</option>
+      </select>
+    </div>
+
+    <fieldset class="form__row form__choice">
+      <legend>Come preferisci essere ricontattata?</legend>
+      <div class="form__pills">
+        <label class="form__pill">
+          <input type="radio" name="contatto_preferito" value="Chiamata telefonica" checked />
+          <span>Chiamata telefonica</span>
+        </label>
+        <label class="form__pill">
+          <input type="radio" name="contatto_preferito" value="Messaggio WhatsApp" />
+          <span>Messaggio WhatsApp</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form__row">
+      <div class="form__check">
+        <input
+          id={`${idPrefix}-privacy`}
+          name="privacy"
+          type="checkbox"
+          value="si"
+          required
+        />
+        <label for={`${idPrefix}-privacy`}>
+          Ho letto la <a href="/gentletest/privacy" target="_blank" rel="noopener">Privacy Policy</a> e acconsento al trattamento dei dati per ricontattarmi e fissare il GentleTest.
+        </label>
+      </div>
+    </div>
+
+    <div class="form__row">
+      <div class="form__check">
+        <input
+          id={`${idPrefix}-marketing`}
+          name="marketing"
+          type="checkbox"
+          value="si"
+        />
+        <label for={`${idPrefix}-marketing`}>
+          Acconsento a ricevere comunicazioni informative o promozionali da Gentle Beam (potrai disiscriverti in qualsiasi momento).
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn--full">{submitLabel}</button>
+    <ul class="form__trust" aria-label="Condizioni del GentleTest">
+      <li><Icon name="clock" size={18} /> <span>Circa 1 ora gratuita in cabina (45-60 min), zero obbligo di pacchetto</span></li>
+      <li><Icon name="shield" size={18} /> <span>Nessun pagamento richiesto</span></li>
+      <li><Icon name="phone" size={18} /> <span>Risposta entro 24h lavorative sul canale scelto</span></li>
+    </ul>
+  </form>
+</div>

@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MapGate from '../components/MapGate.astro';
+import Icon from '../components/Icon.astro';
+
+const WA_URL = "https://wa.me/393923038077?text=Ciao%2C%20vorrei%20informazioni%20sul%20GentleTest";
+const GOOGLE_URL = "https://share.google/Pz4uVPTGSULT6Tm09";
+---
+
+<BaseLayout
+  title="Contatti e orari | Gentle Beam Palermo, Via Giuseppe Sciuti 109"
+  description="Contatta Gentle Beam a Palermo in Via Giuseppe Sciuti 109 (zona Notarbartolo / Libertà). Orari Mar-Sab 10:00-19:00, telefono, WhatsApp e mappa."
+  canonical="https://gentlebeam.it/gentletest/contatti"
+  current="contatti"
+>
+  <section class="sec sec--bordeaux hero hero--overlay" style="--hero-img: url('/gentletest/images/centro-ingresso.webp'); --hero-pos: center 45%;">
+    <div class="wrap">
+      <div class="hero__copy">
+        <span class="kicker">CONTATTI E ORARI</span>
+        <h1>Vieni a trovarci in <em class="ed-italic">Via Giuseppe Sciuti 109, a Palermo.</em></h1>
+        <p class="subhead">
+          Per il GentleTest gratuito puoi prenotare online e ti richiamiamo noi entro 24 ore lavorative. Per informazioni rapide o per i servizi di estetica tradizionale (ceretta, manicure, pedicure, massaggi, trattamenti Vagheggi), scrivici su WhatsApp o chiamaci.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="pin" size={18} />
+            <span>Indirizzo</span>
+          </span>
+          <p class="contact-card__val">Via Giuseppe Sciuti 109, 90144 Palermo</p>
+          <p class="note">Zona Notarbartolo / Libertà</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="clock" size={18} />
+            <span>Orari di apertura</span>
+          </span>
+          <p class="contact-card__val num">Da martedì a sabato, 10:00-19:00</p>
+          <p class="note">Domenica e lunedì chiuso</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="phone" size={18} />
+            <span>Telefono</span>
+          </span>
+          <p class="contact-card__val">
+            <a href="tel:+393923038077" class="num">+39 392 303 8077</a>
+          </p>
+          <p class="note">Chiamaci direttamente negli orari di apertura.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="message" size={18} />
+            <span>WhatsApp</span>
+          </span>
+          <p class="contact-card__val">
+            <a href={WA_URL} target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+          </p>
+          <p class="note">Risposta rapida negli orari di apertura.</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="mail" size={18} />
+            <span>Email</span>
+          </span>
+          <p class="contact-card__val">
+            <a href="mailto:info@gentlebeam.it">info@gentlebeam.it</a>
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-card__lbl">
+            <Icon name="sparkles" size={18} />
+            <span>Social</span>
+          </span>
+          <p class="contact-card__val">
+            <a href="https://www.instagram.com/gentlebeamitalia" target="_blank" rel="noopener">Instagram</a>
+            ·
+            <a href="https://www.facebook.com/profile.php?id=100089144112601" target="_blank" rel="noopener">Facebook</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top: 2rem;">
+        <figure class="media-fig media-fig--arch">
+          <img
+            src="/gentletest/images/centro-ingresso.webp"
+            alt="Vetrina esterna di Gentle Beam in Via Giuseppe Sciuti 109 a Palermo"
+            width="900"
+            height="1200"
+            loading="lazy"
+            style="object-position: center 45%;"
+          />
+          <figcaption>La vetrina su strada di Gentle Beam al civico 109 di Via Giuseppe Sciuti, Palermo.</figcaption>
+        </figure>
+
+        <MapGate title="Gentle Beam su Google Maps" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap wrap--narrow">
+      <h2>Sei già stata <em class="ed-italic">nostra cliente?</em></h2>
+      <p>
+        La tua esperienza aiuta altre persone a Palermo a scegliere con serenità (siamo valutati <strong>5,0 su 41 recensioni Google</strong>). Se ti sei trovata bene da Gentle Beam, lasciaci due righe sulla nostra scheda Google.
+      </p>
+      <div class="cta-row">
+        <a
+          class="btn btn--outline inline-link-ico"
+          href={GOOGLE_URL}
+          target="_blank"
+          rel="noopener"
+        >
+          <span>Lascia una recensione su Google</span>
+          <Icon name="external" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--peach">
+    <div class="wrap wrap--narrow">
+      <h2>Vuoi provare il laser sulla tua pelle <em class="ed-italic">prima di scegliere?</em></h2>
+      <p>
+        Prenota il <strong>GentleTest gratuito</strong>: un'ora dedicata in cabina con analisi pelle/pelo, prova pratica con il Protocollo 2 Joule e preventivo trasparente. Posti limitati, zero vendita al telefono.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/gentletest/#prenota">Prenota il GentleTest gratuito</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

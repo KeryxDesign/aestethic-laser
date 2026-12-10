@@ -1,0 +1,32 @@
+---
+interface Props {
+  name: string;
+  quote?: string;
+  rating?: string;
+}
+
+const { name, quote, rating = 'Recensione Google' } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+
+<article class="review-card">
+  <div>
+    <div class="review-card__stars" aria-label="Valutazione 5 stelle su 5">
+      {[1, 2, 3, 4, 5].map(() => (
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M10 1.5l2.57 5.21 5.75.84-4.16 4.05.98 5.73L10 14.62l-5.14 2.71.98-5.73L1.68 7.55l5.75-.84L10 1.5z"
+          />
+        </svg>
+      ))}
+    </div>
+    <blockquote class="review-card__quote">
+      {hasSlot ? <slot /> : quote}
+    </blockquote>
+  </div>
+  <div class="review-card__who">
+    <span class="review-card__name">{name}</span>
+    <span class="review-card__meta">{rating}</span>
+  </div>
+</article>

@@ -1,0 +1,288 @@
+---
+interface Props {
+  accordion?: boolean;
+}
+
+const { accordion = false } = Astro.props;
+
+const fullBody = [
+  { percorso: 'Full Body Donna', zone: '5 zone', sedute: '5 sedute', singolo: '1.175 €', pacchetto: '1.047 €', risparmio: '128 €' },
+  { percorso: 'Full Body Donna', zone: '5 zone', sedute: '10 sedute', singolo: '2.350 €', pacchetto: '1.997 €', risparmio: '353 €' },
+  { percorso: 'Full Body Uomo', zone: '9 zone', sedute: '5 sedute', singolo: '2.225 €', pacchetto: '1.997 €', risparmio: '228 €' },
+  { percorso: 'Full Body Uomo', zone: '9 zone', sedute: '10 sedute', singolo: '4.450 €', pacchetto: '3.897 €', risparmio: '553 €' },
+];
+
+const singole = [
+  { zona: 'Baffetto o Zigomo', donna: '20 €', uomo: '30 €' },
+  { zona: 'Mento', donna: '20 €', uomo: '30 €' },
+  { zona: 'Mani', donna: '20 €', uomo: '20 €' },
+  { zona: 'Inguine parziale', donna: '25 €', uomo: '30 €' },
+  { zona: 'Glutei', donna: '25 €', uomo: '40 €' },
+  { zona: 'Ascelle', donna: '30 €', uomo: '40 €' },
+  { zona: 'Braccia', donna: '35 €', uomo: '45 €' },
+  { zona: 'Viso', donna: '40 €', uomo: '50 €' },
+  { zona: 'Mezze gambe', donna: '40 €', uomo: '45 €' },
+  { zona: 'Addome o Lombari', donna: '40 €', uomo: '50 €' },
+  { zona: 'Schiena o Petto', donna: '40 €', uomo: '50 €' },
+  { zona: 'Inguine completo', donna: '50 €', uomo: '60 €' },
+  { zona: 'Gambe complete', donna: '80 €', uomo: '90 €' },
+];
+
+const pacchettiDonna = [
+  { zona: 'Baffetto o Zigomo', p5: '100 €', p10: '200 €' },
+  { zona: 'Mento', p5: '100 €', p10: '200 €' },
+  { zona: 'Mani', p5: '100 €', p10: '200 €' },
+  { zona: 'Inguine parziale', p5: '125 €', p10: '250 €' },
+  { zona: 'Glutei', p5: '125 €', p10: '250 €' },
+  { zona: 'Ascelle', p5: '150 €', p10: '300 €' },
+  { zona: 'Braccia', p5: '175 €', p10: '350 €' },
+  { zona: 'Viso', p5: '200 €', p10: '400 €' },
+  { zona: 'Mezze gambe', p5: '200 €', p10: '400 €' },
+  { zona: 'Addome o Lombari', p5: '200 €', p10: '400 €' },
+  { zona: 'Petto o Schiena', p5: '200 €', p10: '400 €' },
+  { zona: 'Inguine completo', p5: '250 €', p10: '500 €' },
+  { zona: 'Gambe complete', p5: '400 €', p10: '800 €' },
+];
+
+const pacchettiUomo = [
+  { zona: 'Baffetto o Zigomo', p5: '150 €', p10: '300 €' },
+  { zona: 'Mento', p5: '150 €', p10: '300 €' },
+  { zona: 'Mani', p5: '150 €', p10: '300 €' },
+  { zona: 'Inguine parziale', p5: '150 €', p10: '300 €' },
+  { zona: 'Viso / Barba', p5: '200 €', p10: '400 €' },
+  { zona: 'Ascelle', p5: '200 €', p10: '400 €' },
+  { zona: 'Addome o Lombari', p5: '225 €', p10: '450 €' },
+  { zona: 'Inguine completo', p5: '225 €', p10: '450 €' },
+  { zona: 'Glutei', p5: '225 €', p10: '450 €' },
+  { zona: 'Mezze gambe', p5: '225 €', p10: '450 €' },
+  { zona: 'Schiena o Petto', p5: '250 €', p10: '500 €' },
+  { zona: 'Braccia', p5: '250 €', p10: '500 €' },
+  { zona: 'Gambe complete', p5: '475 €', p10: '950 €' },
+];
+---
+
+{accordion ? (
+  <div class="accordion-list">
+    <details class="lcard lcard--featured" open>
+      <summary>Percorsi Full Body (5 e 10 sedute)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table menu-table--dark">
+            <thead>
+              <tr>
+                <th scope="col">Percorso</th>
+                <th scope="col">Zone</th>
+                <th scope="col">Sedute</th>
+                <th scope="col" class="num">Valore singolo</th>
+                <th scope="col" class="num">Prezzo pacchetto</th>
+                <th scope="col" class="num">Risparmio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fullBody.map((r) => (
+                <tr>
+                  <td data-label="Percorso"><strong>{r.percorso}</strong></td>
+                  <td data-label="Zone">{r.zone}</td>
+                  <td data-label="Sedute" class="num">{r.sedute}</td>
+                  <td data-label="Valore singolo" class="num menu-table__strike">{r.singolo}</td>
+                  <td data-label="Prezzo pacchetto" class="num menu-table__price"><strong>{r.pacchetto}</strong></td>
+                  <td data-label="Risparmio" class="num menu-table__save">{r.risparmio}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Sedute singole Donna e Uomo (20-90 €)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona</th>
+                <th scope="col" class="num">Donna (1 seduta)</th>
+                <th scope="col" class="num">Uomo (1 seduta)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {singole.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.donna}</td>
+                  <td class="num menu-table__price">{r.uomo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Pacchetti zona Donna (5 / 10 sedute)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona (Donna)</th>
+                <th scope="col" class="num">Pacchetto 5 sedute</th>
+                <th scope="col" class="num">Pacchetto 10 sedute</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pacchettiDonna.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.p5}</td>
+                  <td class="num menu-table__price">{r.p10}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Pacchetti zona Uomo (5 / 10 sedute)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona (Uomo)</th>
+                <th scope="col" class="num">Pacchetto 5 sedute</th>
+                <th scope="col" class="num">Pacchetto 10 sedute</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pacchettiUomo.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.p5}</td>
+                  <td class="num menu-table__price">{r.p10}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+) : (
+  <div class="accordion-list">
+    <details class="lcard lcard--featured" open>
+      <summary>Percorsi Full Body (i più scelti per chi vuole risolvere più zone insieme)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table menu-table--dark">
+            <thead>
+              <tr>
+                <th scope="col">Percorso</th>
+                <th scope="col">Zone incluse</th>
+                <th scope="col">Sedute</th>
+                <th scope="col" class="num">Valore singolo</th>
+                <th scope="col" class="num">Prezzo pacchetto</th>
+                <th scope="col" class="num">Risparmio</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fullBody.map((r) => (
+                <tr>
+                  <td data-label="Percorso"><strong>{r.percorso}</strong></td>
+                  <td data-label="Zone">{r.zone}</td>
+                  <td data-label="Sedute" class="num">{r.sedute}</td>
+                  <td data-label="Valore singolo" class="num menu-table__strike">{r.singolo}</td>
+                  <td data-label="Prezzo pacchetto" class="num menu-table__price"><strong>{r.pacchetto}</strong></td>
+                  <td data-label="Risparmio" class="num menu-table__save">{r.risparmio}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Sedute singole (Donna / Uomo)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona</th>
+                <th scope="col" class="num">Donna (1 seduta)</th>
+                <th scope="col" class="num">Uomo (1 seduta)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {singole.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.donna}</td>
+                  <td class="num menu-table__price">{r.uomo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Pacchetti per singola zona: Donna (5 / 10 sedute)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona (Donna)</th>
+                <th scope="col" class="num">Pacchetto 5 sedute</th>
+                <th scope="col" class="num">Pacchetto 10 sedute</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pacchettiDonna.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.p5}</td>
+                  <td class="num menu-table__price">{r.p10}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="lcard lcard--menu">
+      <summary>Pacchetti per singola zona: Uomo (5 / 10 sedute)</summary>
+      <div class="lcard__body">
+        <div class="table-wrap table-wrap--menu">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Zona (Uomo)</th>
+                <th scope="col" class="num">Pacchetto 5 sedute</th>
+                <th scope="col" class="num">Pacchetto 10 sedute</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pacchettiUomo.map((r) => (
+                <tr>
+                  <td>{r.zona}</td>
+                  <td class="num menu-table__price">{r.p5}</td>
+                  <td class="num menu-table__price">{r.p10}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+)}

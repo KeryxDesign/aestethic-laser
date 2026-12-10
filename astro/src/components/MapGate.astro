@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Gentle Beam su Google Maps' } = Astro.props;
+---
+
+<div
+  class="mapgate"
+  data-map-src="https://maps.google.com/maps?q=Via+Giuseppe+Sciuti+109,+90144+Palermo+PA,+Italy&t=&z=16&ie=UTF8&iwloc=&output=embed"
+  data-map-title={title}
+>
+  <p class="mapgate__addr ico-row">
+    <Icon name="pin" size={18} />
+    <span>Via Giuseppe Sciuti 109, 90144 Palermo (PA)</span>
+  </p>
+  <button type="button" class="btn btn--outline mapgate__btn">Mostra la mappa</button>
+  <p class="mapgate__note">Se la apri, Google riceve il tuo IP e può usare i cookie.</p>
+  <a
+    href="https://www.google.com/maps/search/?api=1&query=Via+Giuseppe+Sciuti+109%2C+90144+Palermo"
+    target="_blank"
+    rel="noopener"
+    class="text-link inline-link-ico"
+  >
+    <span>Apri in Google Maps</span>
+    <Icon name="external" size={16} />
+  </a>
+</div>
